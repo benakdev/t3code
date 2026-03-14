@@ -23,6 +23,7 @@ import {
   parseCodexCliVersion,
 } from "../codexCliVersion";
 import { ProviderHealth, type ProviderHealthShape } from "../Services/ProviderHealth";
+import { getSpawnEnv } from "../../shellEnv";
 
 const DEFAULT_TIMEOUT_MS = 4_000;
 const CODEX_PROVIDER = "codex" as const;
@@ -248,6 +249,7 @@ const runCodexCommand = (args: ReadonlyArray<string>) =>
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     const command = ChildProcess.make("codex", [...args], {
       shell: process.platform === "win32",
+      env: getSpawnEnv(),
     });
 
     const child = yield* spawner.spawn(command);

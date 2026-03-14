@@ -7,6 +7,7 @@ import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@t3tools/shar
 
 import { resolveAttachmentPath } from "../../attachmentStore.ts";
 import { ServerConfig } from "../../config.ts";
+import { getSpawnEnv } from "../../shellEnv.ts";
 import { TextGenerationError } from "../Errors.ts";
 import {
   type BranchNameGenerationInput,
@@ -225,6 +226,7 @@ const makeCodexTextGeneration = Effect.gen(function* () {
           {
             cwd,
             shell: process.platform === "win32",
+            env: getSpawnEnv(),
             stdin: {
               stream: Stream.make(new TextEncoder().encode(prompt)),
             },
